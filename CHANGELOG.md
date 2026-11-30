@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.1](https://github.com/palasthotel/grid/compare/v3.2.0...v3.2.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** bump @babel/runtime ([d148ba4](https://github.com/palasthotel/grid/commit/d148ba4a0865aa5cc06a55b5f294aca5f390d6ff))
+
 ## [3.2.0](https://github.com/palasthotel/grid/compare/v3.1.2...v3.2.0) (2026-11-24)
 
 
