@@ -51,7 +51,7 @@ class grid_grid extends Grid {
 			 * @var $container Container
 			 */
 			$html=$container->render($editmode);
-			$containermap[$container->containerid]=$html;
+			$containermap[$container->containerid ?? '']=$html;
 			$containerlist[]=$html;
 		}
 

@@ -11,7 +11,6 @@ class ApiTest extends TestCase {
 	private function api() {
 		$api = ( new \ReflectionClass( API::class ) )->newInstanceWithoutConstructor();
 		$property = new \ReflectionProperty( API::class, 'endpoint' );
-		$property->setAccessible( true );
 		$property->setValue( $api, new Endpoint() );
 		return $api;
 	}
