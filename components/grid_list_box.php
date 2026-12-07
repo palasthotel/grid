@@ -141,7 +141,7 @@ class grid_list_box extends grid_abstract_list_box {
 	* @return array
 	*/
 	public function metaSearch($criteria,$search) {
-		if(get_class($this)!=get_class())
+		if(get_class($this)!=self::class)
 			return array($this);
 		return array();
 	}
