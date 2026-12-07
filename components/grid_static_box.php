@@ -133,7 +133,7 @@ class grid_static_base_box extends grid_static_box {
 	* @return array
 	*/
 	public function metaSearch($criteria,$query) {
-		if(get_class($this)!=get_class())
+		if(get_class($this)!=self::class)
 			return array($this);
 		return array();
 
