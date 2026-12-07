@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.2.1](https://github.com/palasthotel/grid/compare/v3.2.0...v3.2.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* avoid PHP 8.5 deprecations ([b6f64b7](https://github.com/palasthotel/grid/commit/b6f64b788eb93e1d62fa1bfb6dabeb5f4f5403e7))
+* call get_class() with an argument in metaSearch ([f4421b3](https://github.com/palasthotel/grid/commit/f4421b3728043f90886952ca747a67959a401bf2))
+* **deps:** bump @babel/runtime ([92620ed](https://github.com/palasthotel/grid/commit/92620edb30045d0917b238307338a32c94692718))
+* **deps:** bump @babel/runtime ([d148ba4](https://github.com/palasthotel/grid/commit/d148ba4a0865aa5cc06a55b5f294aca5f390d6ff))
+
 ## [3.2.0](https://github.com/palasthotel/grid/compare/v3.1.2...v3.2.0) (2026-11-24)
 
 
