@@ -119,7 +119,6 @@ EOT;
 	    curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
 	    curl_setopt($curl, CURLOPT_TIMEOUT, 30);
 	    $content = curl_exec($curl);
-	    curl_close($curl);
 	    return $content;
     }
 
