@@ -31,6 +31,18 @@ class RssBoxTest extends TestCase {
 			. '<description>Test feed</description>' . $items . '</channel></rss>';
 	}
 
+	private function render( array $items ): string {
+		$box = new \grid_rss_box();
+		$box->title = 'Box title';
+		$box->titleurl = 'https://example.org/?a=1&b="2"';
+		$render = function ( $content ) {
+			ob_start();
+			include __DIR__ . '/../templates/components/grid-box-rss.tpl.php';
+			return ob_get_clean();
+		};
+		return $render->call( $box, $items );
+	}
+
 	public function test_getters_return_strings_for_an_empty_item() {
 		$items = $this->items( $this->rss( '<item><guid isPermaLink="false">x</guid></item>' ) );
 		$this->assertCount( 1, $items );
@@ -126,5 +138,29 @@ class RssBoxTest extends TestCase {
 		) )[0];
 
 		$this->assertSame( '', $item->getSafePermalink() );
+	}
+
+	public function test_template_escapes_feed_data() {
+		$items = $this->items( $this->rss(
+			'<item><title>&lt;img src=x onerror=alert(1)&gt;Evil &amp;lt;b&amp;gt;</title>'
+			. '<link>javascript:alert(1)</link>'
+			. '<description><![CDATA[<p onclick="alert(2)">Text <script>alert(3)</script>&quot;q&quot;</p>]]></description></item>'
+			. '<item><title>Good</title><link>https://example.org/a?x=1&amp;y=2</link><description>ok</description></item>'
+		) );
+
+		$html = $this->render( $items );
+
+		$this->assertStringNotContainsString( '<img', $html );
+		$this->assertStringNotContainsString( '<script', $html );
+		$this->assertStringNotContainsString( '<p', $html );
+		$this->assertStringNotContainsString( 'javascript:', $html );
+		$this->assertStringNotContainsString( 'onclick', $html );
+		// a text title is shown as text, never parsed as markup
+		$this->assertStringContainsString( '&lt;img src=x onerror=alert(1)&gt;Evil &amp;lt;b&amp;gt;', $html );
+		$this->assertStringContainsString( '&quot;q&quot;', $html );
+		$this->assertStringContainsString( '<li class="grid-rss-item"><a>', $html );
+		$this->assertStringContainsString( '<a href="https://example.org/a?x=1&amp;y=2">', $html );
+		$this->assertStringContainsString( 'href="https://example.org/?a=1&amp;b=&quot;2&quot;"', $html );
+		$this->assertStringContainsString( '>Box title</a>', $html );
 	}
 }

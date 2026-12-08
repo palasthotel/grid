@@ -18,7 +18,7 @@ if ($this->style) {
   <?php if (!empty($this->title)): ?>
     <?php if (!empty($this->titleurl)): ?>
        <h2 class="grid-box-title b-title">
-         <a href="<?php echo $this->titleurl; ?>"><?php echo $this->title; ?></a>
+         <a href="<?php echo htmlspecialchars((string) $this->titleurl, ENT_QUOTES, 'UTF-8', false); ?>"><?php echo $this->title; ?></a>
        </h2>
     <?php else: ?>
       <h2 class="grid-box-title b-title"><?php echo $this->title; ?></h2>
@@ -41,8 +41,10 @@ if ($this->style) {
         /**
          * @var grid_rss_box_item $item
          */
+        // feed content is untrusted: plain text only, links only with http(s)
+        $permalink = $item->getSafePermalink();
         ?>
-          <li class="<?php echo implode(' ', $item->getClasses()); ?>"><a href="<?php echo $item->getPermalink(); ?>"><?php echo $item->getDate("d.M.Y - H:i") . '<br>' . $item->getTitle() . '<br>' . $item->getDescription(); ?></a></li>
+          <li class="<?php echo htmlspecialchars(implode(' ', $item->getClasses()), ENT_QUOTES, 'UTF-8'); ?>"><a<?php if ($permalink !== ''): ?> href="<?php echo htmlspecialchars($permalink, ENT_QUOTES, 'UTF-8'); ?>"<?php endif; ?>><?php echo htmlspecialchars($item->getDate("d.M.Y - H:i"), ENT_QUOTES, 'UTF-8') . '<br>' . htmlspecialchars($item->getTitleText(), ENT_QUOTES, 'UTF-8') . '<br>' . htmlspecialchars($item->getDescriptionText(), ENT_QUOTES, 'UTF-8'); ?></a></li>
         <?php
       }
     }
@@ -56,6 +58,6 @@ if ($this->style) {
   <?php endif; ?>
 
   <?php if (!empty($this->readmore)): ?>
-    <a href="<?php echo $this->readmoreurl; ?>" class="grid-box-readmore-link b-readmore-link"><?php echo $this->readmore; ?></a>
+    <a href="<?php echo htmlspecialchars((string) $this->readmoreurl, ENT_QUOTES, 'UTF-8', false); ?>" class="grid-box-readmore-link b-readmore-link"><?php echo $this->readmore; ?></a>
   <?php endif; ?>
 </div>
