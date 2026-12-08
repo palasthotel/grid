@@ -5,4 +5,12 @@
 			<directory>tests</directory>
 		</testsuite>
 	</testsuites>
+	<!-- fail on deprecations in grid's own code, not on those raised inside dependencies (e.g. SimplePie on PHP 8.5) -->
+	<source ignoreIndirectDeprecations="true">
+		<include>
+			<directory>classes</directory>
+			<directory>components</directory>
+			<directory>templates</directory>
+		</include>
+	</source>
 </phpunit>
