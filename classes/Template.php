@@ -51,7 +51,8 @@ class Template implements iTemplate {
 	 */
 	public function getPath( string $filename ) {
 		foreach ( $this->paths() as $path ) {
-			$template_path = trailingslashit( $path );
+			// not trailingslashit(): that is WordPress-only, grid also runs in Drupal
+			$template_path = rtrim( $path, "/\\" ) . "/";
 			if ( file_exists( $template_path . $filename ) ) {
 				return $template_path . $filename;
 			}
