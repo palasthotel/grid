@@ -110,13 +110,18 @@ class grid_rss_box extends grid_list_box {
 
 class grid_rss_box_item {
 
+	/**
+	 * URL schemes getSafePermalink(), getEnclosureUrl() and safeUrl() let through.
+	 */
+	const SAFE_URL_SCHEMES = array( 'http', 'https' );
+
 	private $raw;
 	private $classes;
 
 	/**
 	 * grid_rss_box_item constructor.
 	 *
-	 * @param SimplePie_Item $raw
+	 * @param \SimplePie\Item $raw
 	 */
 	function __construct( $raw ) {
 		$this->raw     = $raw;
@@ -126,7 +131,7 @@ class grid_rss_box_item {
 	}
 
 	/**
-	 * @return SimplePie_Item
+	 * @return \SimplePie\Item
 	 */
 	public function getRaw(){
 		return $this->raw;
@@ -143,21 +148,104 @@ class grid_rss_box_item {
 		return $this->classes;
 	}
 
+	/**
+	 * The title as SimplePie returns it: sanitized HTML, not escaped for output.
+	 *
+	 * @return string '' if the item has no title
+	 */
 	public function getTitle() {
-		return $this->raw->get_title();
+		return (string) $this->raw->get_title();
 	}
 
+	/**
+	 * The description as SimplePie returns it: sanitized HTML, not escaped for output.
+	 *
+	 * @return string '' if the item has no description
+	 */
 	public function getDescription() {
-		return $this->raw->get_description();
+		return (string) $this->raw->get_description();
 	}
 
+	/**
+	 * @param string $format
+	 *
+	 * @return string '' if the item has no (parsable) date
+	 */
 	public function getDate( $format ) {
-		return $this->raw->get_date( $format );
+		return (string) $this->raw->get_date( $format );
 	}
 
+	/**
+	 * The permalink as SimplePie returns it (HTML-encoded, any scheme).
+	 *
+	 * @return string '' if the item has no link
+	 */
 	public function getPermalink() {
-		return $this->raw->get_permalink();
+		return (string) $this->raw->get_permalink();
 	}
 
+	/**
+	 * The title as plain text (tags stripped, entities decoded). Escape it for output.
+	 */
+	public function getTitleText(): string {
+		return self::plainText( $this->raw->get_title() );
+	}
+
+	/**
+	 * The description as plain text (tags stripped, entities decoded). Escape it for output.
+	 */
+	public function getDescriptionText(): string {
+		return self::plainText( $this->raw->get_description() );
+	}
+
+	/**
+	 * The permalink if it is an http(s) URL, otherwise ''. Decoded - escape it for output.
+	 */
+	public function getSafePermalink(): string {
+		return self::safeUrl( $this->raw->get_permalink() );
+	}
+
+	/**
+	 * The link of the first enclosure if it is an http(s) URL, otherwise ''
+	 * (also when the item has no enclosure). Decoded - escape it for output.
+	 */
+	public function getEnclosureUrl(): string {
+		$enclosure = $this->raw->get_enclosure();
+		if ( $enclosure === null ) {
+			return '';
+		}
+		return self::safeUrl( $enclosure->get_link() );
+	}
+
+	/**
+	 * Turns (SimplePie-sanitized) HTML into plain text: tags stripped, entities decoded.
+	 * The result is not safe for HTML output, escape it.
+	 */
+	public static function plainText( ?string $html ): string {
+		if ( $html === null || $html === '' ) {
+			return '';
+		}
+		$text = html_entity_decode( strip_tags( $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		return trim( preg_replace( '/\s+/u', ' ', $text ) ?? $text );
+	}
+
+	/**
+	 * Returns the (entity-decoded) URL if its scheme is http or https, otherwise ''.
+	 * The result is not escaped, use htmlspecialchars() for output.
+	 */
+	public static function safeUrl( ?string $url ): string {
+		if ( $url === null ) {
+			return '';
+		}
+		$url = trim( html_entity_decode( $url, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		if ( $url === '' || preg_match( '/[\x00-\x1F\x7F]/', $url ) ) {
+			return '';
+		}
+		$scheme = parse_url( $url, PHP_URL_SCHEME );
+		if ( ! is_string( $scheme ) || ! in_array( strtolower( $scheme ), self::SAFE_URL_SCHEMES, true ) ) {
+			return '';
+		}
+		return $url;
+	}
 
 }
