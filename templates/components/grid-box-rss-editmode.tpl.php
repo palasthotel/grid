@@ -10,10 +10,10 @@
   <?php if (is_string($content)): ?>
     RSS Feed
   <?php else: ?>
-    <p><strong><?php echo $this->content->url; ?></strong></p>
+    <p><strong><?php echo htmlspecialchars((string) $this->content->url, ENT_QUOTES, 'UTF-8'); ?></strong></p>
     <ul>
       <?php foreach ($content as $item): ?>
-        <li><?php echo $item->getTitle(); ?> </li>
+        <li><?php echo htmlspecialchars($item->getTitleText(), ENT_QUOTES, 'UTF-8'); ?> </li>
       <?php endforeach; ?>
     </ul>
   <?php endif; ?>
