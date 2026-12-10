@@ -1164,22 +1164,32 @@ h3 {
 	padding: 10px;
 }
 
+/*
+ * Like the grid's toolbar: a control shows its icon and unfolds its label to the right on
+ * hover. It grows under the pointer instead of sliding away from it, and never reaches
+ * beyond the left edge of the window (which happened in Drupal, where no admin menu sits
+ * left of the editor). Unfolded, it is as wide as its label; max-width animates, since a
+ * width can't transition to the label's width.
+ */
 .grid-editor-controls .grid-editor-control {
-	width: 185px;
-	right: 160px;
+	width: max-content;
+	max-width: 45px;
 	position: relative;
 	margin: 0;
-	-webkit-transition: all 0.1337s ease;
-	transition: all 0.1337s ease;
+	overflow: hidden;
+	white-space: nowrap;
+	-webkit-transition: max-width 0.1337s ease;
+	transition: max-width 0.1337s ease;
 }
 
-.grid-editor-controls .grid-editor-control:hover {
-	right: 20px;
+.grid-editor-controls .grid-editor-control:hover,
+.grid-editor-controls .grid-editor-control:focus-within {
+	max-width: 400px;
 }
 
 .grid-editor-controls .grid-editor-control button {
-	text-align: right;
-	padding: 5px 48px 5px 5px;
+	text-align: left;
+	padding: 5px 20px 5px 45px;
 	margin: 0;
 	font-size: 12px;
 	width: 100%;
@@ -1193,14 +1203,10 @@ h3 {
 .grid-editor-controls .grid-editor-control button [class^="icon-"],
 .grid-editor-controls .grid-editor-control button [class*=" icon-"] {
 	position: absolute;
-	right: 11px;
+	left: 14px;
 	top: 13px;
 	font-size: 16px;
 	font-family: "Entypo";
-}
-
-.grid-editor-controls .grid-editor-control button:hover {
-	padding-right: 38px;
 }
 
 .grid-editor-controls .grid-editor-control .grid-editor-save-button {
