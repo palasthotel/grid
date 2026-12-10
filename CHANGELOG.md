@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.3.0](https://github.com/palasthotel/grid/compare/v3.2.1...v3.3.0) (2026-12-10)
+
+
+### Features
+
+* add grid_rss_box_item::getEnclosureUrl() ([6ebf98c](https://github.com/palasthotel/grid/commit/6ebf98c93a3d57d0cb61793b9dab8232ef5b2375))
+
+
+### Bug Fixes
+
+* do not call WordPress' trailingslashit() in Template::getPath() ([51f7674](https://github.com/palasthotel/grid/commit/51f7674caae81abbcb26e4022b74401a0166a6d9))
+* escape feed data in the RSS box template ([fc32478](https://github.com/palasthotel/grid/commit/fc32478d8f83a38db28be1fc26e5105ab92bd185))
+* keep the box and container editor's controls in the window and steady on hover ([20b5688](https://github.com/palasthotel/grid/commit/20b5688d5ea7b0904242d50639e6211921049f7b))
+
 ## [3.2.1](https://github.com/palasthotel/grid/compare/v3.2.0...v3.2.1) (2026-12-07)
 
 
