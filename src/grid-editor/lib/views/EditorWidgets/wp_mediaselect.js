@@ -169,12 +169,11 @@ boxEditorControls['wp-mediaselect']=GridBackbone.View.extend({
 
         this.$select_image_size.empty();
         jQuery.each(json.sizes, function(index, size) {
-             let selected = "";
-             if(json.size == index){
-                selected = "selected='selected'";
-             }
-             jQuery("<option "+selected+" >"+index+"</option>").
-             attr('value', index).appendTo(self.$select_image_size);
+             jQuery('<option/>')
+                 .text(index)
+                 .attr('value', index)
+                 .prop('selected', json.size == index)
+                 .appendTo(self.$select_image_size);
         });
         if(this.$select_image_size.children().length > 0){
             this.$select_image_size.show();
