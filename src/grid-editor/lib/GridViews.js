@@ -68,7 +68,7 @@ window.ContainerView = GridBackbone.View.extend({
             .attr("data-id", json.id)
             .attr("data-type", json.type)
             .attr("data-style", json.style)
-            .attr("data-reused", json.reused)
+            .attr("data-reused", String(json.reused))
             .attr("data-cid", this.model.cid)
             .attr("data-space-left", this.model.getSpace("left"))
             .attr("data-space-right", this.model.getSpace("right"));
