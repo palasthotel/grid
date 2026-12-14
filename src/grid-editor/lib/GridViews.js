@@ -254,23 +254,16 @@ window.BoxView = GridBackbone.View.extend({
         }
         GRID.log(["render box", json]);
 
-        var SCRIPT_REGEX = /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi;
-		while (SCRIPT_REGEX.test(json.html)) {
-            json.html = json.html.replace(SCRIPT_REGEX, "");
-		}
-		while(SCRIPT_REGEX.test(json.epilog)){
-	        json.epilog = json.epilog.replace(SCRIPT_REGEX, "");
-		}
-		while(SCRIPT_REGEX.test(json.prolog)){
-			json.prolog = json.prolog.replace(SCRIPT_REGEX, "");
-		}
-
 		if(this.model.isDuplicated()){
 		    this.model.unsetDuplicated();
 		    this.$el.addClass("is-duplicated");
         }
 
-        this.$el.html(ich.tpl_box( json ));
+        // Strip <script> elements from the already parsed fragment, so preview scripts are not executed on insertion.
+        // This is not a sanitizer: on* attributes, iframe srcdoc etc. remain.
+        const $box = ich.tpl_box( json );
+        $box.filter('script').add($box.find('script')).remove();
+        this.$el.html($box);
         return this;
 	},
     edit:function(){

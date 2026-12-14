@@ -7,6 +7,14 @@
 
 import _ from 'underscore'
 
+// keeps the legacy behaviour of replacing only the first "%" and URL-encodes the key
+function buildLinkUrl(template, key){
+    if(typeof template !== 'string') return '';
+    const idx = template.indexOf('%');
+    if(idx === -1) return template;
+    return template.slice(0, idx) + encodeURIComponent(String(key)) + template.slice(idx + 1);
+}
+
 boxEditorControls['autocomplete-with-links']=GridBackbone.View.extend({
     className: "grid-editor-widget grid-editor-autocomplete-with-links",
     events:{
@@ -52,7 +60,7 @@ boxEditorControls['autocomplete-with-links']=GridBackbone.View.extend({
                 }
             });
 	        const $linkUrl=this.$el.find("a.full");
-	        $linkUrl.attr('href',$linkUrl.data('raw').replace('%',key_value));
+	        $linkUrl.attr('href', buildLinkUrl($linkUrl.attr('data-raw'), key_value));
         }
         return this;
     },
@@ -107,7 +115,7 @@ boxEditorControls['autocomplete-with-links']=GridBackbone.View.extend({
             .data("key",key_value);
         this.$el.find(".suggestion-list").empty();
         const $linkUrl=this.$el.find("a.full");
-        $linkUrl.attr('href',$linkUrl.data('raw').replace('%',key_value));
+        $linkUrl.attr('href', buildLinkUrl($linkUrl.attr('data-raw'), key_value));
     },
     listItemSelected:function(e){
         this.selectItem(jQuery(e.target));
