@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.3.1](https://github.com/palasthotel/grid/compare/v3.3.0...v3.3.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* keep the editor's toolbar and controls in the window on RTL pages ([7ba6abe](https://github.com/palasthotel/grid/commit/7ba6abee7a0c02298923d59c3589d694151da5e0))
+* load rtl.css in every editor ([5ad94a8](https://github.com/palasthotel/grid/commit/5ad94a8c8a27fd698ebec508ce05bf08adcf42b6))
+
 ## [3.3.0](https://github.com/palasthotel/grid/compare/v3.2.1...v3.3.0) (2026-12-14)
 
 
