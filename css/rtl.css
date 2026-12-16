@@ -1,18 +1,12 @@
-#grid{
-	direction: ltr;
-}
-#grid *{
-	direction: rtl;
-}
-#box-editor{
-	direction: rtl;
-}
+/*
+ * Always loaded after grid-backend.css, on LTR pages as well, so every rule here has to be
+ * scoped to an RTL document.
+ */
 
 /*
  * Mirrored toolbar: the tool list stays at the right edge, its icons sit on the right and
  * the labels unfold to the left, under the pointer. The element panel and the authors
- * panel move to the left edge, so they never cover the tools. This file is also loaded
- * on LTR pages by some integrations, so every rule is scoped to an RTL document.
+ * panel move to the left edge, so they never cover the tools.
  */
 [dir="rtl"] .grid-toolbar .grid-tool-list,
 [dir="rtl"] .grid-editor-controls {

@@ -60,14 +60,21 @@ class Editor {
 		return $return;
 	}
 
-	//Gets an array of CSS files to include on editor view
+	/**
+	 * Gets an array of CSS files to include on editor view.
+	 *
+	 * @param mixed $rtl Ignored, kept for compatibility with callers that pass the text
+	 *                   direction. rtl.css is always included, because its rules are scoped
+	 *                   to [dir="rtl"] and a cached library can't differ per language.
+	 * @param bool $absolute
+	 *
+	 * @return string[]
+	 */
 	public function getEditorCSS( $rtl = false, $absolute = false ) {
 		$css   = array();
 		$home  = $this->getHome();
 		$css[] = $home . "css/grid-backend.css";
-		if ( $rtl ) {
-			$css[] = $home . "css/rtl.css";
-		}
+		$css[] = $home . "css/rtl.css";
 		if ( $absolute ) {
 			return $css;
 		}
