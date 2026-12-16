@@ -1,11 +1,73 @@
-#grid{
-	direction: ltr;
-}
-#grid *{
+/*
+ * Always loaded after grid-backend.css, on LTR pages as well, so every rule here has to be
+ * scoped to an RTL document.
+ */
+
+/*
+ * Mirrored toolbar: the tool list stays at the right edge, its icons sit on the right and
+ * the labels unfold to the left, under the pointer. The element panel and the authors
+ * panel move to the left edge, so they never cover the tools.
+ */
+[dir="rtl"] .grid-toolbar .grid-tool-list,
+[dir="rtl"] .grid-editor-controls {
 	direction: rtl;
 }
-#box-editor{
-	direction: rtl;
+
+[dir="rtl"] .grid-tool-elements {
+	left: 0;
+	right: auto;
+	border-left: none;
+	border-right: 1px solid rgba(176, 186, 194, 0.7);
+}
+
+[dir="rtl"] .is-active-authors .grid-tool-elements {
+	left: -500px;
+	right: auto;
+}
+
+[dir="rtl"] .grid-authors-wrapper {
+	left: -300px;
+	right: auto;
+}
+
+[dir="rtl"] .grid-authors-wrapper.is-active {
+	left: 0;
+	right: auto;
+}
+
+[dir="rtl"] .grid-wrapper {
+	margin-right: 0;
+	margin-left: 260px;
+	padding: 5px 55px 120px 10px;
+}
+
+[dir="rtl"] .grid-revisions {
+	margin-right: 0;
+	margin-left: 260px;
+	padding: 0 50px 15px 0;
+}
+
+[dir="rtl"] .grid-toolbar .grid-tool-list li button {
+	text-align: right;
+	padding: 5px 45px 5px 5px;
+}
+
+[dir="rtl"] .grid-editor-controls .grid-editor-control button {
+	text-align: right;
+	padding: 5px 45px 5px 20px;
+}
+
+[dir="rtl"] .grid-toolbar .grid-tool-list li button [class^="icon-"],
+[dir="rtl"] .grid-toolbar .grid-tool-list li button [class*=" icon-"],
+[dir="rtl"] .grid-editor-controls .grid-editor-control button [class^="icon-"],
+[dir="rtl"] .grid-editor-controls .grid-editor-control button [class*=" icon-"] {
+	left: auto;
+	right: 14px;
+}
+
+[dir="rtl"] .grid-toolbar .grid-tool-list li.grid-tool-authors button .indicator-authors-count {
+	left: auto;
+	right: 18px;
 }
 
 /*.grid-editor-widget-listitem{*/

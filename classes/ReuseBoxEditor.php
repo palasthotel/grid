@@ -21,7 +21,7 @@ class ReuseBoxEditor
 
 	public function getCSS($absolute=FALSE)
 	{
-		return $this->editor->getEditorCSS($absolute);
+		return $this->editor->getEditorCSS(false, $absolute);
 	}
 
 	public function getJS($language='en',$absolute=FALSE)
