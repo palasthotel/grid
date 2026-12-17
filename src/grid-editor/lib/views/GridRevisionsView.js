@@ -58,8 +58,11 @@ window.GridRevisionsView = GridBackbone.View.extend({
 	onRevisionsScroll: function(){
 		if(this.collection.nextpage == -1) return;
 		if(!this.$el.is(":visible")) return;
-		var diff = this.$list.outerWidth(true)-Math.abs(this.$list.position().left);
-		diff = diff - this.$el.outerWidth(true);
+		// roughly the width still hidden at the end of the list, which is on the left in RTL
+		var left = this.$list.position().left;
+		var diff = this.$el.css("direction") === "rtl"
+			? -left
+			: this.$list.outerWidth(true) - Math.abs(left) - this.$el.outerWidth(true);
 		if(diff < 300 ){
 			this.collection.fetch({page:this.collection.nextpage});
 		}
