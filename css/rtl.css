@@ -47,6 +47,21 @@
 	padding: 0 50px 15px 0;
 }
 
+/* newest revision first, at the right edge where the list starts */
+[dir="rtl"] .grid-revisions-list {
+	padding: 0 0 0 15px;
+}
+
+[dir="rtl"] .grid-revision {
+	float: right;
+	border-right: none;
+	border-left: 5px solid #f3f5f7;
+}
+
+[dir="rtl"] .grid-revision:last-child {
+	border-left: none;
+}
+
 [dir="rtl"] .grid-toolbar .grid-tool-list li button {
 	text-align: right;
 	padding: 5px 45px 5px 5px;
