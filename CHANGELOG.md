@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.2](https://github.com/palasthotel/grid/compare/v3.3.1...v3.3.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* show the newest revision first on RTL pages ([933f1be](https://github.com/palasthotel/grid/commit/933f1be9ca5c49dd900a81a52c9ff19f06908ced))
+
 ## [3.3.1](https://github.com/palasthotel/grid/compare/v3.3.0...v3.3.1) (2026-12-16)
 
 
