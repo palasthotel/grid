@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.3](https://github.com/palasthotel/grid/compare/v3.3.2...v3.3.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** bump underscore ([#539](https://github.com/palasthotel/grid/issues/539)) ([b246c6e](https://github.com/palasthotel/grid/commit/b246c6efbbb4b1f6139e862366e7b0bb92481a2f))
+
 ## [3.3.2](https://github.com/palasthotel/grid/compare/v3.3.1...v3.3.2) (2026-12-17)
 
 
